@@ -1,8 +1,5 @@
 {
-  "idA": 1, //key:value
-  "p_nameA": "test-playerA",
-  "str1": 0,
-  "str2": 0,
-  "str3": 0,
-  "state": 0
+  "id": 1,
+  "p_name": "p-1",
+  "point": 0
 }

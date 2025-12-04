@@ -21,6 +21,7 @@ public class BulletContoroller : MonoBehaviour
     private void Start()
     {
         savePath = Path.Combine(Application.persistentDataPath, "save.json");
+        LoadAndTeleport();
     }
     void Update()
     {
@@ -57,5 +58,16 @@ public class BulletContoroller : MonoBehaviour
         };
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(savePath, json);
+    }
+
+    void LoadAndTeleport()
+    {
+        if (!File.Exists(savePath))
+        {
+            Debug.LogWarning("ƒtƒ@ƒCƒ‹‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ"); return;
+        }
+        string json = File.ReadAllText(savePath);
+        SaveData data = JsonUtility.FromJson<SaveData>(json);
+        OnePoint = 1;
     }
 }
